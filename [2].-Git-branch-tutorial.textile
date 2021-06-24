@@ -1,0 +1,40 @@
+安裝好git並且學會基本的語法後我們來看一下branch
+因為git最主要的目的是為了進行版本控制，所以通常會有很多不同的分支以及版本
+分支是主結構-->版本是主結構內的小節點
+
+
+!https://res.cloudinary.com/snyk/images/f_auto,q_auto/v1/wordpress-sync/image1-11/image1-11.png!
+(引用自:https://snyk.io/blog/git-checkout-remote-branch/)
+
+
+上圖中的main就是我們的主幹也就是本地的mester，而branch則是因應需求而增加的不同分支
+branch 可以有很多條但是要注意這個分支是從mester中哪個節點分支出去的，會影響到當下的版本內容
+
+***
+
+比方說從上圖的綠色1號節點分支出去的branch，在未做任何改動之前就會包含所有綠色1號節點的內容
+假設綠色1、2兩個版本不同，則從這兩個節點出去的branch也會不同
+mester與branch是完全區隔開來的，到merge之前都是獨立運行獨立紀錄版本的狀況不會互相引響
+
+***
+
+* 創建branch
+<pre><code>git branch <branch name></code></pre>
+* 查看現有的所有分支
+<pre><code>git branch </code></pre>
+* 移動head到指定的分支上 (head指的就是當下的branch位置以及版本的位置，以上突來說就是一個指標去指定某一個顏色的圈圈)
+<pre><code>git checkout <branch name></code></pre>
+* 創建新的branch 且移動head 到該branch
+<pre><code>git branch -b <branch name></code></pre>
+* 刪除branch (-D 是強制執行)
+<pre><code>git branch -d <branch name>
+git branch -D <branch name></code></pre>
+* 合併兩個branch: 移動到主要的mester或是你想要被合併的branch在執行
+<pre><code>git merge <branch name></code></pre>
+
+***
+
+我們也可已將本地的branch同步到github上，origin是github的統稱
+<pre><code>git push origin <本地要上傳的branch name>
+git push origin <本地要上傳的branch name>:<上傳後的名字>
+git push origin :<origin的branch name> #刪除指定的遠端branch</code></pre>
