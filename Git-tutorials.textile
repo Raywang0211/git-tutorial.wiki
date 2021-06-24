@@ -41,7 +41,7 @@ git commit 可以將暫存區的資料commit到git的系統中來記錄該資料
 到github上你要的那個專案複製網址就可以直接進行clone，並且放入指定的資料夾
 <pre><code>git clone https://github.com/Raywang0211/git-tutorial.git git-demo</code></pre>
 我們針對git-demo裡的READ.md檔案進行修改並練習add commit push，並且從新clone到git-demo中
-在git-demo中的READ.md是最新的版本，而git-tutorial下面的是舊的版本，可以透過 git pull來更新資料夾中的所有檔案
+在git-demo中的READ.md是最新的版本，而git-tutorial下面的是舊的版本，可以透過 git pull來更新git-tutorial中的所有檔案
 <pre><code>git pull</code></pre>
 
 
