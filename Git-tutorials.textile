@@ -1,0 +1,48 @@
+今天來介紹一下如何下載GIT 以及一些基本的用法
+
+* 下載
+本次教學針對Ubuntu 18.04 環境下載
+根據官方的教學:https://git-scm.com/book/zh-tw/v2/%E9%96%8B%E5%A7%8B-Git-%E5%AE%89%E8%A3%9D%E6%95%99%E5%AD%B8
+輸入
+<pre><code>sudo apt install git-all</code></pre>
+下載完之後可以透過 git version 確認本版跟是否下載成功
+接著設定帳號以及email
+<pre><code>git config --global user.name 'raywang'
+git config --global user,email 'your email account'</code></pre>
+設定完成之後可以到跟目錄的 .gitconfig 來看一下已存的內容
+
+* 基本用法教學
+建立一個資料夾git-tutorial 並且起始git 服務 
+<pre><code>mkdir git-tutorial
+cd git-tutorial
+git init</code></pre>
+創建一個檔案 READ.md並且透過git status 來查看目前檔案的管理狀態。
+在git當中檔案有三個狀態:
+1. 尚未存檔 新增檔案後
+2. 已加入暫存 git add 後
+3. 已完成紀錄 git commit -m 後
+<pre><code>git status</code></pre>
+可以看到紅字的READ.md 並且告訴你可以透過git add 來將資料專換到暫存區
+<pre><code>git add READ.md</code></pre>
+也可以將原本在暫存區的資料刪除
+<pre><code>git rm --cached READ.md</code></pre>
+git commit 可以將暫存區的資料commit到git的系統中來記錄該資料的版本訊息，需要清楚的紀錄版本的更新資訊
+<pre><code>git commit -m "add XXXXX"</code></pre>
+* 與github 進行連結
+在github自己的帳號上建立一個新的repositories，所有設定都default
+建立完之後可以看到github有提供簡單的開始教學，選擇push an exist....那一個command進行本地master與github origine連結
+(記得使用http連結<<文件的第一行可以選擇>>)，他會叫你輸入你github的帳號密碼。
+<pre><code>git remote add origin https://github.com/Raywang0211/git-tutorial.git</code></pre>
+若一開始選擇連結到ssh在進行push時會抱錯，在尚未設定SSH之前就需要加指令進行修改
+<pre><code>git remote set-url https://github.com/Raywang0211/git-tutorial.git</code></pre>
+可以將本地master資料push 到github origin端，可以在github上你剛剛創立的repositories看到你push 上去的READ.md
+<pre><code>git push</code></pre>
+也可以將已經有的資料從github clone下來進行修改，這邊為了確保不會將資料覆蓋掉因此我們在原本的git-tutorial下面建立一個新的資料夾git-demo
+到github上你要的那個專案複製網址就可以直接進行clone，並且放入指定的資料夾
+<pre><code>git clone https://github.com/Raywang0211/git-tutorial.git git-demo</code></pre>
+我們針對git-demo裡的READ.md檔案進行修改並練習add commit push，並且從新clone到git-demo中
+在git-demo中的READ.md是最新的版本，而git-tutorial下面的是舊的版本，可以透過 git pull來更新資料夾中的所有檔案
+<pre><code>git pull</code></pre>
+
+
+
